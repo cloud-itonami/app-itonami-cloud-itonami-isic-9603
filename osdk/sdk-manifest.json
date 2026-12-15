@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-960-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9603",
+  "ontologySha256": "4aa3df677bf09b35d414af9204a6898d9301df5771f98195fe3b9a480c8afb9a",
+  "ontologyMetadataSha256": "e8d4589aa4fcb793adb1d2d51fd0366586b22807e663fa603dbebe32e7bd1c31",
+  "sdkTreeSha256": "d3edc62eca785e74d651e5a90a90be717a35591b4f20e474e37ff381c31f73c8",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e781fa98eb7e12e71d4993182e03c03c5897c822d442e24b916891e75a322d8d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "af92353441b438a608baa3e06c0d44a5724dda63587a5d3e49a3341dc45dca5c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "78f94be8a329f448fb0e424e1b9f0cfd28d1f98721fe08ddf5ac4ac2628a64e9"
+    },
+    {
+      "path": "sdk/ontology/actions/activateFuneralOperator.ts",
+      "sha256": "a4f2551b6a32d92da9e23297256125b52fd59c201f329fddf4df3809c504d876"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceRegulatoryPhase.ts",
+      "sha256": "fb4b0ddf9244056f524cf0674899ba5d142493d8fc80ffba29936e0a33e16c9d"
+    },
+    {
+      "path": "sdk/ontology/actions/assessJurisdiction.ts",
+      "sha256": "10fe8a90e7d12abd7412e8307a09384b947afc07b0a17fdeb8f84e4a9f98628d"
+    },
+    {
+      "path": "sdk/ontology/actions/grantDispositionAuthorization.ts",
+      "sha256": "7681feb9bc0da297ee802e20b1251a143a29e84d61da8a36a666d97353f20159"
+    },
+    {
+      "path": "sdk/ontology/actions/openFuneralCase.ts",
+      "sha256": "29a03f0a2b910760f1a9e0611316aafb056f97c6b8a0ddb0a4f85c7a0d91b759"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFinalDisposition.ts",
+      "sha256": "3bbeb023720a1eb6ae1c3769829938047f9594b00c73038b72898b7544553afc"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5c428ce0adf496801c23c813d0a401d99fb6d704ece413bb13b79c998f34853b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "475d19da7524ca0b7f60c5d10cbf696d8b559c5a045130d2c75da1755a107f1b"
+    },
+    {
+      "path": "sdk/ontology/objects/DispositionAuthorization.ts",
+      "sha256": "43cebf30928f97ef6681cd75ed5d51cbe6796c21424c385a52eab7aca409f7c2"
+    },
+    {
+      "path": "sdk/ontology/objects/FinalDisposition.ts",
+      "sha256": "ff8145dce254dbf3f11233653801b0b320fcf46113f8765b1117ece1c00d2f17"
+    },
+    {
+      "path": "sdk/ontology/objects/FuneralCase.ts",
+      "sha256": "5be2d97f90096c7be4fb83c9f1475c142686a1f1320dc9e779054ab235f30dd5"
+    },
+    {
+      "path": "sdk/ontology/objects/FuneralOperator.ts",
+      "sha256": "88bdcdf87d099a6d8738e4ef79a37733392da223829463ae19501a7268bc9722"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "576ca0094ff1e3a349b1dd6e3b8c8e36b37b7e9b8d518242d0caca2a5c402759"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryPhase.ts",
+      "sha256": "5dca41b7d21143214403df8e9ec907c9e2757994788707741ca623a34ec4018f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
