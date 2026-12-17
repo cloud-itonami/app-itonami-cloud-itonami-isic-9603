@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
-import type { FuneralOperator } from './FuneralOperator.js';
-import type { RegulatoryPhase } from './RegulatoryPhase.js';
+import type { Isic9603ConceptNode } from './Isic9603ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FuneralCase {
+export namespace Isic9603CrosswalkEdge {
   export type PropertyKeys =
-    | 'caseNumber'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dateOfDeath'
-    | 'decedentName'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'isUrgent'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly funeralOperator: $SingleLinkAccessor<FuneralOperator>;
-    readonly jurisdictionAssessments: JurisdictionAssessment.ObjectSet;
-    readonly regulatoryPhases: RegulatoryPhase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9603ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,27 +58,15 @@ export namespace FuneralCase {
     /**
      *   property status: active
      *
-     *   display name: 'DateOfDeath'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dateOfDeath: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecedentName'
-     */
-    readonly decedentName: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -91,21 +82,33 @@ export namespace FuneralCase {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace FuneralCase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FuneralCase, FuneralCase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9603CrosswalkEdge, Isic9603CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FuneralCase.Props = keyof FuneralCase.Props,
-  > = $Osdk.Instance<FuneralCase, OPTIONS, K>;
+    K extends keyof Isic9603CrosswalkEdge.Props = keyof Isic9603CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9603CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FuneralCase.Props = keyof FuneralCase.Props,
+    K extends keyof Isic9603CrosswalkEdge.Props = keyof Isic9603CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FuneralCase extends $ObjectTypeDefinition {
+export interface Isic9603CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FuneralCase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9603CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FuneralCase.ObjectSet;
-    props: FuneralCase.Props;
-    linksType: FuneralCase.Links;
-    strictProps: FuneralCase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FuneralCase';
-    description: 'A death-care case record tracking the full lifecycle from intake through final disposition.';
-    displayName: 'Funeral Case';
+    objectSet: Isic9603CrosswalkEdge.ObjectSet;
+    props: Isic9603CrosswalkEdge.Props;
+    linksType: Isic9603CrosswalkEdge.Links;
+    strictProps: Isic9603CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9603CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9603 concepts to external registries.';
+    displayName: 'ISIC-9603 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,30 @@ export interface FuneralCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      funeralOperator: $ObjectMetadata.Link<FuneralOperator, false>;
-      jurisdictionAssessments: $ObjectMetadata.Link<JurisdictionAssessment, true>;
-      regulatoryPhases: $ObjectMetadata.Link<RegulatoryPhase, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic9603ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      caseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,27 +193,15 @@ export interface FuneralCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DateOfDeath'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dateOfDeath: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecedentName'
-       */
-      decedentName: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,21 +217,33 @@ export interface FuneralCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'MappingRelation'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'OntologyVerificationState'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface FuneralCase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FuneralCase';
+    rid: 'ri.Isic9603CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FuneralCase = {
+export const Isic9603CrosswalkEdge = {
   type: 'object',
-  apiName: 'FuneralCase',
+  apiName: 'Isic9603CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FuneralCase',
+    rid: 'ri.Isic9603CrosswalkEdge',
   },
-} satisfies FuneralCase & { internalDoNotUseMetadata: { rid: string } } as FuneralCase;
+} satisfies Isic9603CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9603CrosswalkEdge;
